@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}AI Report · TeamFlow{% endblock %}
+{% block content %}
+<section class="panel report-panel">
+  <div class="eyebrow">AI PROJECT REPORT</div><h1>{{ project.name }}</h1>
+  <div class="report-text">{{ report }}</div>
+  <a class="button" href="/?project={{ project.id }}">Back to project</a>
+</section>
+{% endblock %}

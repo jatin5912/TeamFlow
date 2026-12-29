@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-card">
+  <div class="eyebrow">TEAM COLLABORATION</div>
+  <h1>{% if mode == "login" %}Welcome back{% else %}Create your account{% endif %}</h1>
+  <p class="muted">Manage projects, tasks and team progress in one place.</p>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/{{ mode }}" class="form-stack">
+    <label>Your name<input name="name" minlength="2" maxlength="50" required autocomplete="username"></label>
+    <label>Password<input name="password" type="password" minlength="6" required autocomplete="{% if mode == 'login' %}current-password{% else %}new-password{% endif %}"></label>
+    {% if mode == "register" %}
+    <label>Team code<input name="code" placeholder="team123" required></label>
+    {% endif %}
+    <button class="button full" type="submit">{% if mode == "login" %}Log in{% else %}Register{% endif %}</button>
+  </form>
+  <p class="switch">{% if mode == "login" %}New to TeamFlow? <a href="/register">Create an account</a>{% else %}Already registered? <a href="/login">Log in</a>{% endif %}</p>
+</section>
+{% endblock %}
